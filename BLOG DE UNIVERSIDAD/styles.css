@@ -1,0 +1,186 @@
+/* =========================================== */
+/* 1. RESET Y CONFIGURACIÓN GLOBAL (MODELO DE CAJA) */
+/* =========================================== */
+
+/* Selector de etiqueta */
+* {
+    /* Requisito: box-sizing */
+    box-sizing: border-box; 
+    /* Requisito: font-family */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Selector de etiqueta */
+body {
+    /* Requisito: margin para espaciado externo */
+    margin: 0; 
+    background-color: #ffffff; /* Color suave para el fondo */
+    /* Requisito: font-XXXX (tamaño de fuente base) */
+    font-size: 17px; 
+    line-height: 1.6;
+    color: #000000;
+}
+
+/* =========================================== */
+/* 2. LAYOUT PRINCIPAL (HEADER, NAV y MAIN/ASIDE) */
+/* =========================================== */
+
+/* Selector de etiqueta */
+header {
+    background-color: #3669f6;
+    color: #000000;
+    /* Requisito: padding para espaciado interno */
+    padding: 20px 0; 
+    text-align: center;
+    /* Requisito: box-shadow */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Selector de etiqueta */
+nav {
+    background-color: #89c2ff;
+}
+
+/* Requisito: selectores descendientes (.padre elemento) */
+nav ul {
+    /* Requisito: Uso de Flexbox (display: flex) */
+    display: flex;
+    justify-content: center; /* Elementos centrados apropiadamente */
+    list-style: none;
+    padding: 0;
+    /* Requisito: margin */
+    margin: 0; 
+}
+
+/* Requisito: pseudo-clases (:hover) */
+nav a:hover {
+    background-color: #00801a;
+    text-decoration: underline;
+}
+
+/* =========================================== */
+/* 3. ESTRUCTURA DE CONTENIDO (FLEXBOX y CENTRADO) */
+/* =========================================== */
+
+/* Selector de etiqueta */
+main {
+    /* Requisito: max-width para el contenido */
+    max-width: 1300px;
+    /* Requisito: Elementos centrados apropiadamente (margin auto) */
+    margin: 20px auto; 
+    /* Requisito: Uso de Flexbox */
+    display: flex;
+    gap: 30px; /* Espacio entre main y aside */
+    /* Requisito: padding */
+    padding: 0 15px;
+}
+
+/* Selector de etiqueta (Secciones dentro de main) */
+section {
+    flex: 3; /* Le da 3 partes del espacio total */
+    min-width: 0; /* Para que flexbox maneje el overflow */
+    padding-bottom: 50px; /* Separación del footer */
+}
+
+/* Selector de etiqueta */
+aside {
+    flex: 1; /* Le da 1 parte del espacio total */
+    background-color: #e9ecef;
+    /* Requisito: padding */
+    padding: 20px;
+    /* Requisito: border */
+    border-radius: 8px;
+    /* Requisito: position (relative) */
+    position: relative;
+    height: fit-content; /* Se ajusta al contenido */
+}
+
+/* =========================================== */
+/* 4. ESTILOS ESPECÍFICOS DE BLOQUE Y TEXTO */
+/* =========================================== */
+
+/* Requisito: pseudo-elemento (::first-letter) */
+section h2::first-letter {
+    color: #9d0606;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+/* Requisito: selectores de ID (#nombre-id) */
+/* Usado en la sección "Valorant" */
+#valorant { 
+    border-left: 5px solid #000000;
+    /* Requisito: padding */
+    padding-left: 15px;
+}
+
+/* Selector de etiqueta */
+blockquote {
+    /* Requisito: margin y padding */
+    margin: 20px 40px; 
+    padding: 10px 20px;
+    /* Requisito: border */
+    border-left: 4px solid #000000;
+    background-color: #fff3cd;
+    color: #856404;
+    font-style: italic;
+    /* Requisito: font-XXXX (alineación) */
+    text-align: center;
+}
+
+/* Requisito: selectores de etiqueta diferentes (figura) */
+figure {
+    /* Requisito: margin */
+    margin: 20px 0;
+    /* Requisito: Elementos centrados (margin auto) */
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* Requisito: selectores de etiqueta diferentes (figura > imagen) */
+figure img {
+    /* Requisito: display (block) */
+    display: block; 
+    /* Requisito: border */
+    border: 3px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Requisito: pseudo-elemento (::after) */
+/* Añade un separador después de cada artículo */
+article::after {
+    content: "---";
+    display: block;
+    text-align: center;
+    color: #adb5bd;
+    /* Requisito: margin para espaciado externo */
+    margin: 40px 0 20px 0; 
+}
+
+
+/* =========================================== */
+/* 5. FOOTER (PIE DE PÁGINA) */
+/* =========================================== */
+
+/* Requisito: selectores de ID (#nombre-id) */
+#Pie {
+    background-color: #343a40;
+    color: #ffffff;
+    text-align: center;
+    /* Requisito: padding */
+    padding: 15px 0;
+    /* Requisito: position (fixed) en al menos 1 elemento */
+    position: fixed; 
+    bottom: 0;
+    /* Requisito: width */
+    width: 100%;
+}
+
+/* Pseudo-clase (:focus) - Se necesita un elemento de formulario o interactivo */
+/* Aplicamos un estilo de foco para demostrar su uso, por ejemplo en un enlace */
+a:focus {
+    outline: 2px solid #ffc107;
+    outline-offset: 2px;
+}
